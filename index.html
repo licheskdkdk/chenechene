@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart2Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #F1E0D1;
+      --secondary: #DD6B4D;
+      --accent: #3E7C61;
+      --neutral: #FFFCF7;
+      --text: #4B3832;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--neutral);
+      color: var(--text);
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--neutral);
+      padding: 15px 40px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: bold;
+      color: var(--text);
+      padding-bottom: 4px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+
+    nav a.active {
+      color: var(--secondary);
+      border-bottom: 3px solid var(--secondary);
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    .adopt-btn {
+      padding: 8px 18px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .adopt-btn:hover {
+      background: #2e5d48;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 2px;
+      background: #eee;
+      margin: 0 20px;
+    }
+
+    /* INTRO / HERO */
+    main {
+      background: var(--primary);
+      padding: 80px 20px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .floating-heart {
+      font-size: 3em;
+      color: white;
+      display: inline-block;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    main h1 {
+      margin: 20px 0 1rem;
+      font-size: 3.2rem;
+    }
+
+    main h1 span {
+      color: var(--secondary);
+    }
+
+    main h3 {
+      max-width: 700px;
+      margin: 0 auto 20px;
+      font-weight: normal;
+    }
+
+    main a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    main a:hover {
+      background: #b24f32;
+    }
+
+    /* WELCOME */
+    .intro {
+      padding: 60px 20px;
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+    .intro h2 {
+      margin-bottom: 15px;
+      font-size: 2.8rem;
+      color: var(--accent);
+    }
+    .intro p {
+      font-size: 1.1rem;
+    }
+
+    /* HOW WE HELP */
+    .help {
+      padding: 60px 20px;
+      background: var(--primary);
+      text-align: center;
+    }
+    .help h2 {
+      margin-bottom: 40px;
+      color: var(--accent);
+    }
+    .help-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease; /* ADD */
+    }
+    .card:hover {
+      transform: translateY(-10px); /* ADD hover effect */
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* ADD hover shadow */
+    }
+    .card i {
+      font-size: 2.5em;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin-top: 10px;
+      color: var(--accent);
+    }
+
+    /* IMPACT */
+    .impact {
+      padding: 60px 20px;
+      background: var(--neutral);
+      text-align: center;
+    }
+    .impact h2 {
+      margin-bottom: 40px;
+      color: var(--accent);
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .stat {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+    .stat i {
+      font-size: 2em;
+      display: block;
+      margin-bottom: 10px;
+      color: var(--secondary);
+    }
+    .stat span {
+      display: block;
+      font-size: 2.5rem;
+      color: var(--secondary);
+    }
+
+    /* CALL TO ACTION */
+    .cta {
+      padding: 60px 20px;
+      background: var(--secondary);
+      text-align: center;
+      color: #fff;
+    }
+    .cta h2 {
+      margin-bottom: 20px;
+    }
+    .cta a {
+      padding: 12px 25px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .cta a:hover {
+      background: #2e5d48;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--neutral);
+      padding: 40px 20px 20px;
+      border-top: 1px solid #eee;
+    }
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .footer-brand h2 {
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    .footer-brand p {
+      color: #555;
+      margin-bottom: 15px;
+    }
+    .socials a {
+      margin-right: 12px;
+      font-size: 1.2em;
+      color: #555;
+      text-decoration: none;
+    }
+    .socials a:hover {
+      color: var(--secondary);
+    }
+    .footer-links h3,
+    .footer-contact h3,
+    .footer-form h3 {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-links ul li {
+      margin: 6px 0;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text);
+    }
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+    .footer-contact p {
+      margin: 5px 0;
+      color: var(--text);
+    }
+    .footer-contact i {
+      margin-right: 8px;
+      color: var(--secondary);
+    }
+    .footer-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-form input,
+    .footer-form textarea {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    .footer-form button {
+      padding: 10px;
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .footer-form button:hover {
+      background: #b24f32;
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.85em;
+      color: #555;
+    }
+
+    /* Default desktop view */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #fff;
+    }
+
+    header .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .nav-links a.active {
+      color: var(--secondary);
+    }
+
+    .cta-btn {
+      background: var(--secondary);
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* Burger button (hidden by default) */
+    .menu-toggle {
+      display: none;
+      background: #ffe08a;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .menu-toggle .close-icon {
+      display: none;
+      font-size: 20px;
+    }
+
+    /* Mobile view */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background: #fff;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        display: none; /* hidden by default */
+        width: 200px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-heart"></i> <span>Heart2Home</span>
+    </div>
+  
+    <!-- Burger Button -->
+    <button class="menu-toggle" id="menu-toggle">
+      <span class="menu-icon">&#9776;</span>
+      <span class="close-icon">&times;</span>
+    </button>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="petsection.html">Pet Section</a>
+      <a href="PETography.html">PETography</a>
+      <a href="about_us.html">About Us</a>
+      <a href="form.html" class="cta-btn">Adopt Now</a>
+    </nav>
+  </header>
+
+  <!-- INTRO -->
+  <main>
+    <div class="floating-heart">&#10084;</div>
+    <h1>Find Your Perfect <br><span>Furry Friend</span></h1>
+    <h3>Every pet deserves a loving home. Start your adoption journey today and give a pet the life they've been waiting for.</h3>
+    <a href="petsection.html">Pet Section</a>
+    <a href="#">Learn More</a>
+  </main>
+
+  <div class="divider"></div>
+
+  <!-- WELCOME -->
+  <section class="intro">
+    <h2>Welcome to Heart2Home</h2>
+    <p>
+      Whether you’re looking for a playful pup, a cuddly kitten, or even a gentle rabbit, we’re here to help you find your perfect companion. 
+      Adopting a pet is more than just gaining a new friend, it’s giving them a forever home filled with love and care. 
+      Browse our pet section, meet your future best friend, and start your adoption journey today!
+    </p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HOW WE HELP -->
+  <section class="help">
+    <h2>How We Help</h2>
+    <div class="help-cards">
+      <div class="card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Rescue</h3>
+        <p>We work with shelters and volunteers to rescue abandoned and homeless pets.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-stethoscope"></i>
+        <h3>Rehabilitate</h3>
+        <p>Providing medical care and emotional support until pets are ready for adoption.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-home"></i>
+        <h3>Rehome</h3>
+        <p>Connecting pets with loving families who will give them a forever home.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- IMPACT -->
+  <section class="impact">
+    <h2>Our Impact</h2>
+    <div class="stats">
+      <div class="stat">
+        <i class="fas fa-paw"></i>
+        <span>500+</span> Pets Rescued
+      </div>
+      <div class="stat">
+        <i class="fas fa-heart"></i>
+        <span>300+</span> Successful Adoptions
+      </div>
+      <div class="stat">
+        <i class="fas fa-users"></i>
+        <span>50+</span> Volunteers
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CALL TO ACTION -->
+  <section class="cta">
+    <h2>Ready to Change a Life?</h2>
+    <p>Start your journey today and make a difference in a pet’s life.</p>
+    <a href="#">Adopt Now</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>❤️ Heart2Home Pets</h2>
+        <p>Because every companion deserves a better home</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Pet Section</a></li>
+          <li><a href="#">Adoption Process</a></li>
+          <li><a href="#">PETography</a></li>
+          <li><a href="#">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact Info</h3>
+        <p><i class="fas fa-envelope"></i> heart2home@example.com</p>
+        <p><i class="fas fa-phone"></i> +63 912 345 6789</p>
+      </div>
+
+      <div class="footer-form">
+        <h3>Get in Touch</h3>
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message" rows="3"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Heart2Home Pets. All Rights Reserved.</p>
+      <p>Made with ❤️ by Group 5</p>
+    </div>
+  </footer>
+  
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    const menuIcon = menuToggle.querySelector('.menu-icon');
+    const closeIcon = menuToggle.querySelector('.close-icon');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+      menuIcon.style.display = navLinks.classList.contains('show') ? 'none' : 'inline';
+      closeIcon.style.display = navLinks.classList.contains('show') ? 'inline' : 'none';
+    });
+  </script>
+</body>
+</html>

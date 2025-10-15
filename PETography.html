@@ -1,0 +1,1077 @@
+<!-- /* --primary: #F1E0D1;
+    --secondary: #DD6B4D;
+    --accent: #3E7C61;
+    --neutral: #FFFCF7;
+    --text: #4B3832; */ -->
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <style>
+
+    body {
+        background: #fffff7; 
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #4B3832;
+    }
+
+/* Default desktop view */
+/* ===== HEADER ===== */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #FFFFFF;
+        padding: 19px 40px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        /* background-color: rgba(255, 255, 255, 0.7);  */
+    }
+
+    .logo {
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #3E7C61;
+        display: flex;
+        align-items: center;
+        gap:  5px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #4B3832;
+        padding-bottom: 4px;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s;
+    }
+
+    .nav-links a.active {
+        color: #DD6B4D;
+        border-bottom: 3px solid #DD6B4D;
+    }
+
+    .nav-links a:hover {
+        color: #DD6B4D;
+      
+    }
+
+    nav a.cta-btn{
+        color: #fff;
+    }
+
+    a.cta-btn{
+        color: #fff;
+    }
+
+    .cta-btn {
+        padding: 10px 20px ;
+        background-color: #DD6B4D;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    .cta-btn:hover {
+        background-color: #2e5d48;
+        color: #fff !important;
+    }
+
+/* ===== BURGER MENU ===== */
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 26px;
+        color: #4B3832;
+        z-index: 2000;
+    }
+
+    .menu-toggle .close-icon {
+      display: none;
+    }
+
+/* --- CLOSE HEADER --- */
+
+        .hero {
+            padding: 30px 0 80px 0;
+            text-align: center;
+            background-color: #F1E0D1;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            color: #4B3832;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 3rem;
+            color: #555;
+            line-height: 1.5;
+            
+        }
+
+        .hero2 p, h2, ul{
+            color: #FFFFFF;
+        }
+
+        .hero2 {
+            padding: 50px 20px;
+            text-align: center;
+            background-color: #DD6B4D;
+            color: #4B3832;
+            border: #555 2px solid;
+        }
+
+        .hero2 h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            
+        }
+        .hero2 p {
+            font-size: 1.1em;
+            margin-bottom: 30px;       
+            line-height: 1.5;
+        }
+
+        ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px auto;
+            padding: 0;
+            max-width: 700px;
+        }
+        
+        nav h5 {
+            text-align: center;
+            margin: 40px 0 20px 0;
+            font-size: 1.2em;
+            color: #4B3832;
+        }
+
+        .gallery-section {
+            max-width: 1300px;
+            margin: auto ;
+            padding: 20px;
+            
+        }
+
+        .category-buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .category-section input[type="radio"] {
+            display: none;
+        }
+
+        .category-buttons label {
+            background: #eee;
+            padding: 15px 50px;
+            margin: 0 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            
+        }
+
+        
+
+        .category-buttons input[type="radio"]:checked + label {
+            background: #DD6B4D;
+            color: white;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            /* check maya yuhng sa taas */
+            gap: 20px;
+            margin-top: 100px;
+            gap: 8em;
+        }
+
+    .photo-item img {
+        width: 300px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .photo-item img:hover {
+        transform: scale(1.05);
+    }
+
+    /* Lightbox (Full-size view) */
+    .lightbox {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.9);
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+    }
+
+    .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 10px;
+    }
+
+    .lightbox:target {
+        display: flex;
+    }
+
+    .lightbox .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 40px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .category-section #dogs:checked ~ .photo-gallery .photo-item:not(.dog),
+    .category-section #cats:checked ~ .photo-gallery .photo-item:not(.cat),
+    .category-section #birds:checked ~ .photo-gallery .photo-item:not(.bird),
+    .category-section #snake:checked ~ .photo-gallery .photo-item:not(.snake) {
+        display: none;
+    }
+
+    .category-section #all:checked ~ .photo-gallery .photo-item {
+        display: block;
+    }
+
+    /* Hover effect */
+    .category-buttons label:hover {
+        background-color: #DD6B4D;
+        color: white;
+    }
+
+    .category-buttons input[type="radio"]:checked + label {
+        background: #DD6B4D;
+        color: white;
+    }
+
+    /* Active (checked) effect */
+    #dogs:checked ~ .category-buttons label[for="dogs"],
+    #cats:checked ~ .category-buttons label[for="cats"],
+    #birds:checked ~ .category-buttons label[for="birds"],
+    #snake:checked ~ .category-buttons label[for="snake"],
+    #all:checked ~ .category-buttons label[for="all"] {
+        background-color: #3E7C61; /* active color */
+        color: white;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        transform: translateY(-2px);
+    }
+
+
+    .photo-info {
+        text-align: center;
+        padding: 15px 20px;
+        background: #eee;
+        border-radius: 0 0 12px 12px;
+        border: 1px solid #eee;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        margin-right: 50px;
+    }
+
+    .photo-info h3 {
+        margin: 8px 0 5px;
+        font-size: 1.1em;
+        color: #3E7C61;
+    }
+
+    .photo-info p {
+        margin: 0;
+        color: #555;
+        font-size: 0.95em;
+        line-height: 1.4;
+    }
+
+    .photo-info span {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.9em;
+        color: #DD6B4D;
+        font-weight: bold;
+    }
+
+    .photo-item:hover .photo-info {
+        box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Overlay text on image */
+    .photo-item {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .photo-item .overlay-text {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 87.8%;
+        height: 67.5%;
+        background: rgba(0, 0, 0, 0.6); 
+        color: white;
+        display: flex; 
+        flex-direction: column; 
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px; 
+        font-size: 1.1em;
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none; 
+    }
+
+    .photo-item:hover .overlay-text {
+        opacity: 1;
+    }
+
+
+    .overlay-text span {
+        font-size: 0.9em;
+        font-weight: normal;
+        opacity: 0.9;
+    }
+.lightbox .close::after {
+    margin: 80px 50px 1000px 340px ;
+    content: "✕";
+    font-size: 1.8em;
+    color: rgba(255, 255, 255, 0);
+  }
+  
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 60px;
+                right: 20px;
+                background: #fff;
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                display: none; /* hidden by default */
+                width: 200px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+
+            .hero2 h2 {
+                font-size: 1.6em;
+            }
+
+            .hero2 p {
+                font-size: 1em;
+            }
+
+            .hero2 ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero2 li {
+                font-size: 1em;
+                padding: 8px 16px;
+            }
+
+            .category-buttons label {
+                padding: 10px 20px;
+                font-size: 0.95em;
+            }
+            
+            header {
+                padding: 15px 25px;
+            }
+
+            .logo {
+                font-size: 1.3em;
+            }
+
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero p {
+                font-size: 1em;
+                margin: 0 20px 2rem;
+            }
+
+            .cta-btn {
+                display: inline-block;
+                width: auto;
+                padding: 10px 25px;
+                text-align: center;
+            }
+
+            
+            .photo-gallery {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .photo-item img {
+                width: 90%;
+                height: auto;
+                margin-left: 30px;
+            }
+
+            .photo-info {
+            
+                padding: 10px;
+                margin: 10px 30px 0 30px;
+            }
+
+            /* Stack the hero2 section content nicely */
+            .hero2 {
+                padding: 40px 20px;
+            }
+
+            .hero2 h2 {
+                font-size: 1.5em;
+            }
+
+            .hero2 ul {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            /* Adjust category buttons */
+            .category-buttons label {
+                padding: 8px 18px;
+                font-size: 0.9em;
+                margin: 5px;
+                display: inline-block;
+            }
+
+            /* Adjust footer grid */
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-links ul {
+                align-items: center;
+            }
+
+            .footer-brand,
+            .footer-contact,
+            .footer-form {
+                margin-bottom: 25px;
+            }
+
+            .footer-form form {
+                width: 90%;
+                margin: auto;
+            }
+
+
+            .photo-item .overlay-text {
+                display: none;
+            }
+
+.lightbox .close::after {
+    margin: 80px 50px 1000px 9  0px ;
+    content: "✕";
+    font-size: 1.8em;
+    color: rgba(255, 255, 255, 0);
+  }
+  
+            
+        }
+
+
+
+
+
+
+
+
+
+        /* FOOTER */
+    footer {
+        background: #FFFCF7;
+        padding: 40px 20px 20px;
+        border-top: 2px solid #6d6969;
+        margin-top: 90px;
+        
+    }
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: auto;
+    }
+    .footer-brand h2 {
+        color: #DD6B4D;
+        margin-bottom: 10px;
+    }
+    .footer-brand p {
+        color: #555;
+        margin-bottom: 15px;
+    }
+    .socials a {
+        margin-right: 12px;
+        font-size: 1.2em;
+        color: #555;
+        text-decoration: none;
+    }
+    .socials a:hover {
+        color: #DD6B4D;
+    }
+    .footer-links h3,
+    .footer-contact h3,
+    .footer-form h3 {
+        margin-bottom: 12px;
+        color: #4B3832;
+    }
+    .footer-links ul {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0px; /* space between links */
+        padding-left: 0;
+        line-height: 0.8em;
+        margin-top: 4px;
+    }
+    .footer-links ul li {
+        margin: 6px 0;
+    }
+    .footer-links a {
+        text-decoration: none;
+        color: #4B3832;
+    }
+    .footer-links a:hover {
+        color: #DD6B4D;
+    }
+    .footer-contact p {
+        margin: 5px 0;
+        color: #4B3832;
+    }
+    .footer-contact i {
+        margin-right: 8px;
+        color: #DD6B4D;
+    }
+    .footer-form form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .footer-form input,
+    .footer-form textarea {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 0.9em;
+    }
+    .footer-form button {
+        padding: 10px;
+        background: #DD6B4D;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .footer-form button:hover {
+        background: #b24f32;
+    }
+    .footer-bottom {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 0.85em;
+        color: #555;
+    }
+
+
+    </style>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PETography</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    </head>
+    <body>
+    <!-- HEADER -->
+        <header>
+            <div class="logo">
+            <i class="fas fa-heart"></i> <span>Heart2Home</span>
+            </div>
+        
+        <!-- Burger Button -->
+            <button class="menu-toggle" id="menu-toggle">
+                <span class="menu-icon">&#9776;</span>
+                <span class="close-icon">&times;</span>
+            </button>
+
+        <!-- Navigation Menu -->
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="petsection.html">Find Pets</a>
+                <a href="PETography.html">PETography</a>
+                <a href="about_us.html">About Us</a>
+                <a href="form.html" class="cta-btn">Adopt Now</a>
+            </nav>
+        </header>
+
+        <section class="hero" >
+            <h1>PETography Gallery</h1>
+            <p>Capturing the beauty, personality, and spirit of our amazing<br>
+            pets through professional photography
+            </p>
+            <a href="Form.html" class="cta-btn" style="text-decoration: none;">Adopt a Pet Today!</a>
+        </section>
+
+        <section class="hero2">
+            <h2>Welcome to Our PETography Studio</h2>
+            <p>Every pet has a story, and through our lens, we capture those precious moments that make each <br> 
+                animal special. Our professional PETography sessions help showcase the unique personality of <br>
+                every pet, making them more appealing to potential adopters while creating lasting memories.
+            </p>
+
+            <ul class="ul1">
+                <li>[◉°] Professional Equipment</li>
+                <li>⁠♡ Pet-Friendly Environment</li>
+                <li> 🔍︎ High-Quality Portraits</li>
+            </ul>
+        </section>
+
+        <nav>
+            <h5>Browse by category</h5>
+        </nav>
+
+        <main class="gallery-section">
+
+        <!-- ✅ Wrap everything in a single container -->
+        <div class="category-section">
+
+            <!-- ✅ Radio buttons first -->
+            <input type="radio" name="filter" id="all" checked>
+            <input type="radio" name="filter" id="dogs">
+            <input type="radio" name="filter" id="cats">
+            <input type="radio" name="filter" id="birds">
+            <input type="radio" name="filter" id="snake">
+
+            <div class="category-buttons">
+                <label for="all">All</label>
+                <label for="dogs">Dogs</label>
+                <label for="cats">Cats</label>
+                <label for="birds">Birds</label>
+                <label for="snake">Snake</label>
+            </div>
+
+            <!-- ✅ Gallery directly follows the radios -->
+            <section class="photo-gallery">
+
+<!-- category 1 -->
+                <div class="photo-item dog">
+                    <a href="#img1">
+
+                        <div class="image-container">
+                            <img src="Petz/dog/d1-bordercollie.jpg" alt="Dog 1"></a>
+                            <div class="overlay-text">🔍︎ <span>View Full Size</span></div>
+                        </div>
+
+                    <div class="photo-info">
+                        <h3>Professional Studio Sessions</h3>
+                        <p>Beautiful portraits capturing each pet's unique personality.</p>
+                        <span>Featuring: Multiple Pets</span>
+                    </div>        
+                </div>
+
+                <div class="photo-item dog">
+                    <a href="#img1">
+                        <img src="Petz/dog/d2-pug.jpg" alt="Dog 1"></a>
+                        <div class="overlay-text">🔍︎ <span>View Full Size</span></div>
+                        
+                    <div class="photo-info">
+                        <h3>Professional Studio Sessions</h3>
+                        <p>Beautiful portraits capturing each pet's unique personality.</p>
+                        <span>Featuring: Multiple Pets</span>
+                    </div>        
+                </div>
+
+                <div class="photo-item dog">
+                    <a href="#img1">
+                        <img src="Petz/dog/d3-pomeranian.jpg" alt="Dog 1"></a>
+                        <div class="overlay-text">🔍︎ <span>View Full Size</span></div>
+                        
+                    <div class="photo-info">
+                        <h3>Professional Studio Sessions</h3>
+                        <p>Beautiful portraits capturing each pet's unique personality.</p>
+                        <span>Featuring: Multiple Pets</span>
+                    </div>        
+                </div>
+
+                <div class="photo-item dog">
+                    <a href="#img1">
+                        <img src="Petz/dog/d4-shihtzu.jpg" alt="Dog 1"></a>
+                        <div class="overlay-text">🔍︎ <span>View Full Size</span></div>
+                        
+                    <div class="photo-info">
+                        <h3>Professional Studio Sessions</h3>
+                        <p>Beautiful portraits capturing each pet's unique personality.</p>
+                        <span>Featuring: Multiple Pets</span>
+                    </div>        
+                </div>
+
+                <div class="photo-item dog">
+                    <a href="#img1">
+                        <img src="Petz/dog/d5-goldenretriever.jpg" alt="Dog 1"></a>
+                        <div class="overlay-text">🔍︎ <span>View Full Size</span></div>
+                        
+                    <div class="photo-info">
+                        <h3>Professional Studio Sessions</h3>
+                        <p>Beautiful portraits capturing each pet's unique personality.</p>
+                        <span>Featuring: Multiple Pets</span>
+                    </div>        
+                </div>
+
+                <div class="photo-item dog">
+                    <a href="#img1">
+                        <img src="Petz/dog/d6-goldenretriever.jpeg" alt="Dog 1"></a>
+                        <div class="overlay-text">🔍︎ <span>View Full Size</span></div>
+                        
+                    <div class="photo-info">
+                        <h3>Professional Studio Sessions</h3>
+                        <p>Beautiful portraits capturing each pet's unique personality.</p>
+                        <span>Featuring: Multiple Pets</span>
+                    </div>        
+                </div>
+
+
+<!-- category 2 -->
+                <div class="photo-item cat">
+                    <a href="#img2">
+                        <img src="d2-pug.jpg" alt="Cat 1">
+                    </a>
+                        <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+
+                        <h3>Adorable Cat Portraits</h3>
+
+                        <p>Charming photos showcasing cats’ grace and curiosity.</p>
+
+                        <span>Featuring: Elegant Cats</span>
+                    </div>
+                </div>
+
+                                <div class="photo-item cat">
+                    <a href="#img2">
+                        <img src="d2-pug.jpg" alt="Cat 1">
+                    </a>
+                        <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+
+                        <h3>Adorable Cat Portraits</h3>
+                        
+                        <p>Charming photos showcasing cats’ grace and curiosity.</p>
+
+                        <span>Featuring: Elegant Cats</span>
+                    </div>
+                </div>
+
+                                <div class="photo-item cat">
+                    <a href="#img2">
+                        <img src="d2-pug.jpg" alt="Cat 1">
+                    </a>
+                        <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+
+                        <h3>Adorable Cat Portraits</h3>
+                        
+                        <p>Charming photos showcasing cats’ grace and curiosity.</p>
+
+                        <span>Featuring: Elegant Cats</span>
+                    </div>
+                </div>
+
+                                <div class="photo-item cat">
+                    <a href="#img2">
+                        <img src="d2-pug.jpg" alt="Cat 1">
+                    </a>
+                        <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+
+                        <h3>Adorable Cat Portraits</h3>
+                        
+                        <p>Charming photos showcasing cats’ grace and curiosity.</p>
+
+                        <span>Featuring: Elegant Cats</span>
+                    </div>
+                </div>
+
+
+
+<!-- category 3 -->
+                <div class="photo-item bird">
+                    <a href="#img3">
+                        <img src="d3-pomeranian.jpg" alt="Bird 1">
+                    </a>
+
+                     <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Colorful Bird Moments</h3>
+                        <p>Capturing the vibrant personalities of our feathered friends.</p>
+                        <span>Featuring: Parrots & Lovebirds</span>
+                    </div>
+                </div>
+
+                <div class="photo-item bird">
+                    <a href="#img3">
+                        <img src="d3-pomeranian.jpg" alt="Bird 1">
+                    </a>
+
+                     <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Colorful Bird Moments</h3>
+                        <p>Capturing the vibrant personalities of our feathered friends.</p>
+                        <span>Featuring: Parrots & Lovebirds</span>
+                    </div>
+                </div>
+
+                <div class="photo-item bird">
+                    <a href="#img3">
+                        <img src="d3-pomeranian.jpg" alt="Bird 1">
+                    </a>
+
+                     <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Colorful Bird Moments</h3>
+                        <p>Capturing the vibrant personalities of our feathered friends.</p>
+                        <span>Featuring: Parrots & Lovebirds</span>
+                    </div>
+                </div>
+
+                <div class="photo-item bird">
+                    <a href="#img3">
+                        <img src="d3-pomeranian.jpg" alt="Bird 1">
+                    </a>
+
+                     <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Colorful Bird Moments</h3>
+                        <p>Capturing the vibrant personalities of our feathered friends.</p>
+                        <span>Featuring: Parrots & Lovebirds</span>
+                    </div>
+                </div>
+
+
+<!-- category 4 -->
+                <div class="photo-item snake">
+                    <a href="#img4">
+                        <img src="d4-shihtzu.jpg" alt="Snake 1">
+                    </a>
+
+                    <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Exotic Pet Photoshoots</h3>
+                        <p>Highlighting the beauty of unique and exotic companions.</p>
+                        <span>Featuring: Reptiles & Rare Pets</span>
+                    </div>
+                </div>
+
+                <div class="photo-item snake">
+                    <a href="#img4">
+                        <img src="d4-shihtzu.jpg" alt="Snake 1">
+                    </a>
+
+                    <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Exotic Pet Photoshoots</h3>
+                        <p>Highlighting the beauty of unique and exotic companions.</p>
+                        <span>Featuring: Reptiles & Rare Pets</span>
+                    </div>
+                </div>
+
+                <div class="photo-item snake">
+                    <a href="#img4">
+                        <img src="d4-shihtzu.jpg" alt="Snake 1">
+                    </a>
+
+                    <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Exotic Pet Photoshoots</h3>
+                        <p>Highlighting the beauty of unique and exotic companions.</p>
+                        <span>Featuring: Reptiles & Rare Pets</span>
+                    </div>
+                </div>
+
+                <div class="photo-item snake">
+                    <a href="#img4">
+                        <img src="d4-shihtzu.jpg" alt="Snake 1">
+                    </a>
+
+                    <div class="overlay-text"> 🔍︎ <span> View Full Size </span> </div>
+
+                    <div class="photo-info">
+                        <h3>Exotic Pet Photoshoots</h3>
+                        <p>Highlighting the beauty of unique and exotic companions.</p>
+                        <span>Featuring: Reptiles & Rare Pets</span>
+                    </div>
+                </div>
+
+            </section>
+            </div>
+
+        </main>
+
+        
+        <!-- 🔴 END of category section -->
+
+        <!-- Full-size image modal (pure HTML + CSS) -->
+        <div id="img1" class="lightbox">
+            <a href="#" class="close">&times;</a>
+            <img src="d1-bordercollie.jpg" alt="Dog 1 full view">
+        </div>
+
+        <div id="img2" class="lightbox">
+            <a href="#" class="close">&times;</a>
+            <img src="d2-pug.jpg" alt="Dog 2 full view">
+        </div>
+
+        <div id="img3" class="lightbox">
+            <a href="#" class="close">&times;</a>
+            <img src="d3-pomeranian.jpg" alt="Cat 1 full view">
+        </div>
+
+        <div id="img4" class="lightbox">
+            <a href="#" class="close">&times;</a>
+            <img src="d4-shihtzu.jpg" alt="Bird 1 full view">
+        </div>
+
+    
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+        <div class="footer-brand">
+            <h2>❤️ Heart2Home Pets</h2>
+            <p>Because every companion deserves a better home</p>
+            <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Pet Section</a></li>
+                <li><a href="#">Adoption Process</a></li>
+                <li><a href="#">PETography</a></li>
+                <li><a href="#">About Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Info</h3>
+            <p><i class="fas fa-envelope"></i> heart2home@example.com</p>
+            <p><i class="fas fa-phone"></i> +63 912 345 6789</p>
+        </div>
+
+        <div class="footer-form">
+            <h3>Get in Touch</h3>
+            <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="3"></textarea>
+            <button type="submit">Send Message</button>
+            </form>
+        </div>
+        </div>
+
+        <div class="footer-bottom">
+        <p>© 2025 Heart2Home Pets. All Rights Reserved.</p>
+        <p>Made with ❤️ by Group 5</p>
+        </div>
+    </footer>
+
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    const menuIcon = menuToggle.querySelector('.menu-icon');
+    const closeIcon = menuToggle.querySelector('.close-icon');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+      menuIcon.style.display = navLinks.classList.contains('show') ? 'none' : 'inline';
+      closeIcon.style.display = navLinks.classList.contains('show') ? 'inline' : 'none';
+    });
+</script>
+        
+        
+    </body>
+    </html>
